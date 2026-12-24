@@ -1,0 +1,25 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# Uses the same Docker setup as a developer does, so the setup is tested too.
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env
+      - run: docker compose up -d --build --wait
+      - run: docker compose exec -T app composer install --no-interaction --no-progress
+      - run: docker compose exec -T app vendor/bin/phpunit
+      - run: docker compose exec -T app php bin/migrate.php
+      - run: curl --fail --silent --show-error http://localhost:8080/health
+      - if: failure()
+        run: docker compose logs
