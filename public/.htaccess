@@ -1,0 +1,2 @@
+# Every address that is not a real file goes to index.php.
+FallbackResource /index.php
