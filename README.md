@@ -1,5 +1,7 @@
 # Stock Sync
 
+[![tests](https://github.com/LMagosi/stock-sync/actions/workflows/tests.yml/badge.svg)](https://github.com/LMagosi/stock-sync/actions/workflows/tests.yml)
+
 Keeps stock the same in a warehouse and several online shops, so nothing is sold twice.
 Plain PHP 8.4 (no framework), mysqli and MariaDB.
 
