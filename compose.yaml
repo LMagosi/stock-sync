@@ -1,0 +1,40 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8080:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: stock_sync
+      DB_USER: stock
+      DB_PASSWORD: ${DB_PASSWORD:?Copy .env.example to .env first}
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+
+  fake-shop:
+    build: .
+    command: php -S 0.0.0.0:80 fake-shop/index.php
+    volumes:
+      - .:/var/www/html:ro
+
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: stock_sync
+      MARIADB_USER: stock
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Copy .env.example to .env first}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./docker/create-test-database.sql:/docker-entrypoint-initdb.d/create-test-database.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  db_data:

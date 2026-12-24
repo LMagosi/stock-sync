@@ -1,0 +1,24 @@
+{
+    "name": "lmagosi/stock-sync",
+    "description": "Keeps stock the same in a warehouse and several online shops. Plain PHP and MariaDB.",
+    "type": "project",
+    "require": {
+        "php": ">=8.4",
+        "ext-curl": "*",
+        "ext-mbstring": "*",
+        "ext-mysqli": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "StockSync\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "StockSync\\Tests\\": "tests/"
+        }
+    }
+}
